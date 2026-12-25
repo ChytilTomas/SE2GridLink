@@ -1,0 +1,28 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "2.0.1.2878"
+  },
+  "$Type": "VRage:Keen.VRage.Core.Render.Materials.Templates.VoxelHandMaterialDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "957c7c7f-614b-5eef-baf2-e96ea0128faa",
+    "DefaultState": "e4981e31-5217-4f14-9d74-67b068f1faeb",
+    "PinTextures": false,
+    "Texture": "{G}988a8dc6-9da9-52bb-b81e-2e560a52200e",
+    "ExtTexture": "{G}fefd8440-eb89-59f2-8e51-7a5759162e8c",
+    "EmissivityStrength": 0,
+    "HighlightSize": 0,
+    "HighlightEmissivity": 0,
+    "HighlightOpacityFromTexture": false,
+    "LightingEffectExponent": 0,
+    "LightingColorMultiplier": 0,
+    "LightDir": {
+      "X": 0,
+      "Y": 0,
+      "Z": 1
+    },
+    "AmbientStrength": 1,
+    "TextureSize": 1,
+    "BackfaceBrightness": 1
+  }
+}

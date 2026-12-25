@@ -1,0 +1,92 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "2.0.1.4511"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Models.ModelAssetData",
+  "$Value": {
+    "MaterialAssignments": [
+      {
+        "MaterialName": "GridLinkEmitterMetal",
+        "MaterialReference": "08bc1421-9a60-53d6-9408-ee1e298a86d4"
+      },
+      {
+        "MaterialName": "GridLinkLight",
+        "MaterialReference": "8dc508c7-48c6-5727-9662-9b3cb6107757"
+      },
+      {
+        "MaterialName": "GridLinkLightCore",
+        "MaterialReference": "a2463475-716e-57c3-87a0-686e7110e8d0"
+      }
+    ],
+    "MaterialStateOverrides": [],
+    "GeometryAssets": [
+      {
+        "AssetReference": "{G}32c1cdfc-f3a5-520b-bfd2-9db4ae5af4ae",
+        "UsedMaterials": [
+          "GridLinkEmitterMetal",
+          "GridLinkLight",
+          "GridLinkLightCore"
+        ],
+        "Transformations": {
+          "Translation": {
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "Rotation": {
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "Scale": 1
+        }
+      },
+      {
+        "AssetReference": "{G}a7dea8ae-5a77-5421-86ab-572fe6c86536",
+        "UsedMaterials": [
+          "GridLinkEmitterMetal",
+          "GridLinkLightCore"
+        ],
+        "Transformations": {
+          "Translation": {
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "Rotation": {
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "Scale": 1
+        }
+      },
+      {
+        "AssetReference": "{G}7ca91507-47c1-52c4-add0-0154156d4bac",
+        "UsedMaterials": [
+          "GridLinkEmitterMetal"
+        ],
+        "Transformations": {
+          "Translation": {
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "Rotation": {
+            "X": 0.0,
+            "Y": 0.0,
+            "Z": 0.0
+          },
+          "Scale": 1
+        }
+      }
+    ],
+    "SnapToGrid": false,
+    "SuggestedModelSize": null,
+    "CollisionShapesAsset": {
+      "AssetReference": null,
+      "GroupsByFracture": []
+    }
+  }
+}

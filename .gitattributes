@@ -1,0 +1,3 @@
+# The exported model and its sources are stored byte for byte.
+plugin-content/** -text
+mod/** -text
