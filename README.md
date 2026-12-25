@@ -2,7 +2,7 @@
 
 # GridLink
 
-A Space Engineers 2 prototype. Raise your left arm, and a hologram above the wrist lists your own grids that an antenna connects to you right now. Touch one, and the game's own control panel of that grid opens, from up to 10 km away.
+A Space Engineers 2 prototype. Raise your left arm, and a hologram above the wrist lists your own grids that an antenna connects to you right now. Touch one, and the game's own control panel of that grid opens, from as far as its antenna signal reaches.
 
 **Version 0.1.0** · Space Engineers 2 **4.1.1.97** (Steam, Windows) · **single player only** · [Changelog](CHANGELOG.md)
 
@@ -40,7 +40,7 @@ A plugin is code that runs with the same rights as the game. Install only plugin
 
 ## Use
 
-You need a grid of your own with a powered, working antenna no more than 10 km away. It works on foot, not in a cockpit or seat.
+You need a grid of your own with a powered, working antenna whose signal reaches you. It works on foot, not in a cockpit or seat.
 
 | Control | Effect |
 |---|---|
@@ -71,7 +71,7 @@ Choose a key that the game does not use: otherwise each press does both.
 ## Known limitations
 
 - Single player only. Multiplayer and dedicated servers are not supported.
-- Direct antenna range only (10 km in the game today). No relaying from grid to grid.
+- Direct antenna signal only; the range is the one of the grid's antenna. No relaying from grid to grid.
 - On foot only, not in a cockpit or seat.
 - Only the Control Panel tab. No remote inventory or production, and no direct turret control: its button is gray.
 - A world with hundreds of antenna grids was simulated, not played.
