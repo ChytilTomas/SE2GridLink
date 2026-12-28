@@ -6,8 +6,12 @@
 # Game folder: the retail Steam install - this machine's Game2Dir.local.props, else found through
 # Steam by tools\find-game.ps1 (then remembered in Game2Dir.local.props).
 #   run-game.ps1 -AllPlugins  also load the plugins and mods that are enabled in the SE2PL plugin loader (its config is only read)
+#   run-game.ps1 -Show  print the arguments and start nothing
+#   run-game.ps1 -ExtraMod <file.vrgproj>  load this mod project too (test content)
+#   run-game.ps1 -NoPlugin  start the game without any plugin or mod
 #   run-game.ps1 -From <folder>  start the GridLink of an unpacked package instead of bin\Deploy; nothing is built or copied
-param([switch]$NoBuild, [switch]$NoLaunch, [switch]$AllPlugins, [string]$From)
+#   run-game.ps1 -DataFolder <folder>  the game keeps worlds, autosaves and settings in that folder instead of the usual one (-appData:)
+param([switch]$NoBuild, [switch]$NoLaunch, [switch]$AllPlugins, [string]$From, [string]$DataFolder, [switch]$NoPlugin, [string]$ExtraMod, [switch]$Show)
 $ErrorActionPreference = "Stop"
 
 $repo = $PSScriptRoot
@@ -52,7 +56,8 @@ if (-not (Test-Path $built)) { throw "No build output at $built" }
 New-Item -ItemType Directory -Force $deployDir | Out-Null
 Copy-Item (Join-Path $repo "bin\Debug\*.dll") $deployDir -Force   # plugin + 0Harmony.dll
 Copy-Item (Join-Path $repo "bin\Debug\*.pdb") $deployDir -Force -ErrorAction SilentlyContinue
-# The emitter's model: the SDK export of mod\GridLink, kept in plugin-content\Mod. After a new export into bin\Build-mod copy it there.
+# The emitter's model: the SDK export of mod\GridLink, kept in plugin-content\Mod. After a new export into bin\Build-mod copy it there
+# and set "Type" in GridLink.vrgproj back to "Unknown" (the build checks it): as "Mod" it gets into the mod list of every world that is saved.
 $content = Join-Path $repo "plugin-content\Mod"
 $cache = "Content\contentcache.vrb"
 $export = Join-Path $repo "bin\Build-mod\$cache"
@@ -77,6 +82,7 @@ $env:SteamAppId = "1133870"; $env:SteamGameId = "1133870"
 $plugins = @($deployed)
 $arguments = @()
 $mods = @(Get-ChildItem $deployedMod -Filter *.vrgproj -ErrorAction SilentlyContinue | ForEach-Object FullName)
+if ($ExtraMod) { $mods += (Resolve-Path $ExtraMod).Path }
 if ($AllPlugins) {
     $config = Get-Content (Join-Path $env:APPDATA "SpaceEngineers2\PluginLoader\config.json") -Raw | ConvertFrom-Json
     $others = @($config.enabled | Where-Object { $_ -and (Split-Path $_ -Leaf) -ne "$name.dll" })
@@ -86,5 +92,8 @@ if ($AllPlugins) {
 }
 if ($mods) { $arguments += "`"-projectPaths:$((@(Join-Path (Split-Path $gameDir) 'GameData\Vanilla\Vanilla.vrgproj') + $mods) -join ';')`"" }
 $arguments = @("`"-plugins:$($plugins -join ';')`"") + $arguments
+if ($NoPlugin) { $arguments = @() }     # the plain game, for testing a world without GridLink
+if ($DataFolder) { New-Item -ItemType Directory -Force $DataFolder | Out-Null; $arguments += "`"-appData:$((Resolve-Path $DataFolder).Path)`"" }
 Write-Host "Arguments: $arguments"
-Start-Process $gameExe -WorkingDirectory $gameDir -ArgumentList $arguments
+if ($Show) { exit 0 }
+if ($arguments) { Start-Process $gameExe -WorkingDirectory $gameDir -ArgumentList $arguments } else { Start-Process $gameExe -WorkingDirectory $gameDir }

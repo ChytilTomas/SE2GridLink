@@ -9,7 +9,7 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="hooks\**" />
+    <Compile Remove="hooks\**;SaveCheck\**;BeaconPlaceholder\**" />
     <Compile Include="..\Access.cs;..\Discovery.cs;..\Details.cs;..\Settings.cs;..\SessionEnd.cs;..\Wrist.cs;..\Hologram.cs;..\SessionBar.cs;..\Touch.cs;..\Sounds.cs" />
   </ItemGroup>
 </Project>

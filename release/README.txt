@@ -1,8 +1,8 @@
-GridLink 0.1.0 - a Space Engineers 2 prototype
+GridLink 0.1.1 - a Space Engineers 2 prototype
 
 Raise your left arm, and a hologram above the wrist lists your own grids that
 an antenna connects to you right now. Touch one, and the game's own control
-panel of that grid opens, from up to 10 km away.
+panel of that grid opens, from as far as its antenna signal reaches.
 
 Made for Space Engineers 2 version 4.1.1.97 (Steam, Windows).
 Single player only.
@@ -29,11 +29,22 @@ UPDATE
 UNINSTALL
   Delete the folder. Settings and logs are in
   %APPDATA%\SpaceEngineers2\GridLink; delete that folder too if you like.
-  GridLink stores nothing in your worlds.
+
+  What this means for your worlds:
+  - Last saved with 0.1.1: the world loads without GridLink. Nothing in it is
+    lost, only the wrist terminal and its remote access are gone.
+  - Last saved with 0.1.0: the game refuses to load it ("Loading Failed"),
+    because it lists GridLink as a required mod. The world is not damaged:
+    install GridLink again, and it loads.
+    To free it, load it once with 0.1.1 and save it, before you uninstall.
+    Old autosaves and backups need GridLink until you do the same with them.
+  - GridLink adds no blocks to your worlds. In every save the game keeps a
+    list of textures it showed recently, and the emitter's can be among them.
+    Without GridLink the game skips those entries; this is harmless.
 
 USE
-  You need a grid of your own with a powered, working antenna no more than
-  10 km away. It works on foot, not in a cockpit or seat.
+  You need a grid of your own with a powered, working antenna whose
+  signal reaches you. It works on foot, not in a cockpit or seat.
     O             raise or lower the arm
     Mouse         move the finger
     Left click    open the control panel of the grid under the finger

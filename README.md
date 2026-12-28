@@ -4,7 +4,7 @@
 
 A Space Engineers 2 prototype. Raise your left arm, and a hologram above the wrist lists your own grids that an antenna connects to you right now. Touch one, and the game's own control panel of that grid opens, from as far as its antenna signal reaches.
 
-**Version 0.1.0** · Space Engineers 2 **4.1.1.97** (Steam, Windows) · **single player only** · [Changelog](CHANGELOG.md)
+**Version 0.1.1** · Space Engineers 2 **4.1.1.97** (Steam, Windows) · **single player only** · [Changelog](CHANGELOG.md)
 
 **[▶ Watch the teaser on YouTube](https://youtu.be/USYMR16f7tQ)** (14 seconds)
 
@@ -22,11 +22,11 @@ A Space Engineers 2 prototype. Raise your left arm, and a hologram above the wri
 
 ## Install
 
-**SE2 Plugin Loader:** install GridLink from the catalog at [se2pl.dev](https://se2pl.dev) and start the game with the loader. *(Listing pending.)*
+**SE2 Plugin Loader:** install GridLink from the catalog at [se2pl.dev](https://se2pl.dev) and start the game with the loader.
 
 **ZIP package:**
 
-1. Unzip `SE2GridLink_v0.1.0.zip` into a new folder. Keep the `Mod` folder next to `SE2GridLink.dll`: it holds the emitter's model.
+1. Unzip `SE2GridLink_v0.1.1.zip` into a new folder. Keep the `Mod` folder next to `SE2GridLink.dll`: it holds the emitter's model.
 2. Double-click `launch.cmd`. It finds the game through Steam and starts it with GridLink.
    If it cannot find Steam, run `.\find-game.ps1 -SteamDir "<folder with steam.exe>"` there once in PowerShell.
 
@@ -38,7 +38,16 @@ A plugin is code that runs with the same rights as the game. Install only plugin
 
 **Uninstall:** remove GridLink in the loader, or delete the folder. Your settings and logs are in `%APPDATA%\SpaceEngineers2\GridLink`; delete that folder too if you like. The launcher remembers where Steam is in `%LOCALAPPDATA%\prototype-engineers\steam-path.txt`.
 
-**Your worlds need GridLink once they were saved with it.** Version 0.1.0 adds no blocks to your worlds, but the game lists GridLink as a required mod in every world that is saved, or autosaved, while GridLink is loaded. If you then remove GridLink, the game refuses to load that world ("Loading Failed"). The refusal does not damage the world: **install GridLink again, and it loads.** Keep GridLink installed for such worlds, and back up a world before you first use GridLink in it.
+**What uninstalling means for your worlds:**
+
+| World last saved with | Without GridLink |
+|---|---|
+| **0.1.1** | Loads. Nothing in it is lost, only the wrist terminal and its remote access are gone. |
+| **0.1.0** | The game refuses to load it ("Loading Failed"), because 0.1.0 made the game list GridLink as a required mod. The world is not damaged: **install GridLink again, and it loads.** |
+
+- **Free a 0.1.0 world before you uninstall:** load it once with 0.1.1 and save it. Old autosaves and backups need GridLink until you do the same with them.
+- **Install again later:** GridLink works as before, with your settings if you kept their folder.
+- GridLink adds no blocks to your worlds. In every save the game keeps a list of textures it showed recently, and the emitter's can be among them. Without GridLink the game skips those entries; this is harmless.
 
 ## Use
 
@@ -72,7 +81,6 @@ Choose a key that the game does not use: otherwise each press does both.
 
 ## Known limitations
 
-- Worlds saved with GridLink 0.1.0 do not load without it, see [Install](#install).
 - Single player only. Multiplayer and dedicated servers are not supported.
 - Direct antenna signal only; the range is the one of the grid's antenna. No relaying from grid to grid.
 - On foot only, not in a cockpit or seat.

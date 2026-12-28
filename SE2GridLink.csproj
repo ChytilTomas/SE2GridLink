@@ -4,7 +4,7 @@
     <!-- The game runs on .NET 9. A newer SDK (10.x) builds this fine. -->
     <TargetFramework>net9.0</TargetFramework>
     <!-- The one place of the version: package.ps1 reads it from here. -->
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Product>GridLink</Product>
     <AssemblyTitle>GridLink</AssemblyTitle>
     <Authors>Tomáš Chytil</Authors>
@@ -82,6 +82,16 @@
   <ItemGroup>
     <None Include="plugin-content/Mod/**" Link="Mod/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <!-- The game writes every loaded project of type Mod into the mod list of every world it saves, and refuses to load such a world without
+       it. The emitter's model must never do that, so its project has the type Unknown. A new SDK export
+       says Mod again: this stops the build then. -->
+  <Target Name="CheckContentProjectType" BeforeTargets="BeforeBuild">
+    <ItemGroup><_ContentProject Include="plugin-content\Mod\*.vrgproj" /></ItemGroup>
+    <PropertyGroup><_ContentProjectText>$([System.IO.File]::ReadAllText('%(_ContentProject.FullPath)'))</_ContentProjectText></PropertyGroup>
+    <Error Condition="!$(_ContentProjectText.Contains('&quot;Type&quot;: &quot;Unknown&quot;'))"
+           Text="plugin-content\Mod\*.vrgproj must have &quot;Type&quot;: &quot;Unknown&quot;. With any other type, worlds saved with GridLink may not load without it." />
+  </Target>
 
   <ItemGroup>
     <PackageReference Include="Lib.Harmony" Version="2.3.6" />
