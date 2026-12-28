@@ -36,7 +36,9 @@ A plugin is code that runs with the same rights as the game. Install only plugin
 
 **Update:** unzip into a new folder and use its `launch.cmd`; your settings stay.
 
-**Uninstall:** remove GridLink in the loader, or delete the folder. Your settings and logs are in `%APPDATA%\SpaceEngineers2\GridLink`; delete that folder too if you like. GridLink stores nothing in your worlds. The launcher remembers where Steam is in `%LOCALAPPDATA%\prototype-engineers\steam-path.txt`.
+**Uninstall:** remove GridLink in the loader, or delete the folder. Your settings and logs are in `%APPDATA%\SpaceEngineers2\GridLink`; delete that folder too if you like. The launcher remembers where Steam is in `%LOCALAPPDATA%\prototype-engineers\steam-path.txt`.
+
+**Your worlds need GridLink once they were saved with it.** Version 0.1.0 adds no blocks to your worlds, but the game lists GridLink as a required mod in every world that is saved, or autosaved, while GridLink is loaded. If you then remove GridLink, the game refuses to load that world ("Loading Failed"). The refusal does not damage the world: **install GridLink again, and it loads.** Keep GridLink installed for such worlds, and back up a world before you first use GridLink in it.
 
 ## Use
 
@@ -70,6 +72,7 @@ Choose a key that the game does not use: otherwise each press does both.
 
 ## Known limitations
 
+- Worlds saved with GridLink 0.1.0 do not load without it, see [Install](#install).
 - Single player only. Multiplayer and dedicated servers are not supported.
 - Direct antenna signal only; the range is the one of the grid's antenna. No relaying from grid to grid.
 - On foot only, not in a cockpit or seat.
